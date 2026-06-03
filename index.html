@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tip & Split Calculator</title>
+  <meta name="description" content="Split the bill and calculate the tip in seconds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <header class="card__head">
+      <h1>Tip &amp; Split</h1>
+      <p>Sort the bill in seconds.</p>
+    </header>
+
+    <div class="field">
+      <label for="bill">Bill amount</label>
+      <div class="input-wrap">
+        <span class="prefix">$</span>
+        <input id="bill" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Tip</label>
+      <div class="tip-grid" id="tipGrid">
+        <button type="button" class="tip-btn" data-tip="10">10%</button>
+        <button type="button" class="tip-btn is-active" data-tip="15">15%</button>
+        <button type="button" class="tip-btn" data-tip="18">18%</button>
+        <button type="button" class="tip-btn" data-tip="20">20%</button>
+        <button type="button" class="tip-btn" data-tip="25">25%</button>
+        <div class="input-wrap input-wrap--custom">
+          <input id="customTip" type="number" inputmode="decimal" min="0" step="1" placeholder="Custom" />
+          <span class="suffix">%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="people">Number of people</label>
+      <div class="stepper">
+        <button type="button" id="minus" aria-label="Remove a person">&minus;</button>
+        <input id="people" type="number" inputmode="numeric" min="1" step="1" value="1" />
+        <button type="button" id="plus" aria-label="Add a person">+</button>
+      </div>
+    </div>
+
+    <section class="results" aria-live="polite">
+      <div class="result-row">
+        <div>
+          <span class="result-label">Tip</span>
+          <span class="result-sub">total</span>
+        </div>
+        <span class="result-value" id="tipTotal">$0.00</span>
+      </div>
+      <div class="result-row">
+        <div>
+          <span class="result-label">Total</span>
+          <span class="result-sub">bill + tip</span>
+        </div>
+        <span class="result-value" id="grandTotal">$0.00</span>
+      </div>
+      <div class="result-row result-row--hero">
+        <div>
+          <span class="result-label">Per person</span>
+          <span class="result-sub"><span id="peopleCount">1</span> splitting</span>
+        </div>
+        <span class="result-value" id="perPerson">$0.00</span>
+      </div>
+    </section>
+
+    <button type="button" class="reset" id="reset">Reset</button>
+  </main>
+
+  <footer class="page-foot">Built with Claude Code</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
